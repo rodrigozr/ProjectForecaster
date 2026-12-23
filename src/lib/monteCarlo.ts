@@ -93,7 +93,7 @@ export function percentile(arr: number[], p: number, sort = false): number {
   if (arr.length === 0) return 0;
   if (typeof p !== 'number') throw new TypeError('p must be a number');
   if (sort) sortNumbers(arr);
-  if (p <= 0) return arr[0];
+  if (arr.length === 1 || p <= 0) return arr[0];
   if (p >= 1) return arr[arr.length - 1];
 
   const index = (arr.length - 1) * p;

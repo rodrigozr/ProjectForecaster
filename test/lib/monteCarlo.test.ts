@@ -57,6 +57,10 @@ describe('monteCarlo', () => {
       expect(percentile([1, 2, 3], 2)).toBe(3);
     });
 
+    it('returns the only observation for an interior percentile', () => {
+      expect(percentile([4], 0.85)).toBe(4);
+    });
+
     it('interpolates linearly between closest ranks', () => {
       expect(percentile([1, 2, 3, 4], 0.5)).toBe(2.5);
       expect(percentile([0, 10], 0.25)).toBe(2.5);
@@ -160,6 +164,11 @@ describe('monteCarlo', () => {
       expect(big).toEqual(fifty);
       const negative = calculateContributorsDistribution({ minContributors: 2, maxContributors: 6, sCurveSize: -5 });
       expect(new Set(negative)).toEqual(new Set([6]));
+    });
+
+    it('keeps staffing constant throughout the S-curve when the limits are equal', () => {
+      const dist = calculateContributorsDistribution({ minContributors: 4, maxContributors: 4, sCurveSize: 20 });
+      expect(dist).toEqual(Array(100).fill(4));
     });
 
     it('supports fractional contributors', () => {
